@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- ================================================= -->
+    <!-- LOCATION PERMISSIONS                              -->
+    <!-- ================================================= -->
+
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <!-- ================================================= -->
+    <!-- INTERNET - REQUIRED FOR GOOGLE MAPS               -->
+    <!-- ================================================= -->
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- ================================================= -->
+    <!-- SENSORS USED BY NAVGUARD AI                       -->
+    <!-- ================================================= -->
+
+    <uses-feature
+        android:name="android.hardware.sensor.accelerometer"
+        android:required="false" />
+
+    <uses-feature
+        android:name="android.hardware.sensor.gyroscope"
+        android:required="false" />
+
+    <uses-feature
+        android:name="android.hardware.sensor.compass"
+        android:required="false" />
+
+    <!-- ================================================= -->
+    <!-- APPLICATION                                       -->
+    <!-- ================================================= -->
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="NavGuard AI"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.NavGuardAI">
+
+        <!-- ================================================= -->
+        <!-- GOOGLE MAPS API  KEY                               -->
+        <!-- ================================================= -->
+
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="${MAPS_API_KEY}" />
+
+        <!-- ================================================= -->
+        <!-- MAIN ACTIVITY                                     -->
+        <!-- ================================================= -->
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:screenOrientation="portrait">
+
+            <intent-filter>
+
+                <action android:name="android.intent.action.MAIN" />
+
+                <category
+                    android:name="android.intent.category.LAUNCHER" />
+
+            </intent-filter>
+
+        </activity>
+
+    </application>
+
+</manifest>
